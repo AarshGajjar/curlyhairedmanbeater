@@ -1,0 +1,707 @@
+:root {
+  --bg-black: #000000;
+  --crimson: #e11d38;
+  --crimson-deep: #8b0c22;
+  --amber: #f59e0b;
+  --amber-soft: #fcd34d;
+  --ink: #f7f4f0;
+  --ink-dim: rgba(247, 244, 240, 0.72);
+  --letterbox-h: clamp(42px, 6.2vh, 66px);
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.state-gate {
+  background: #f5f5f2;
+  color: #141413;
+}
+
+body.state-cinema {
+  background: var(--bg-black);
+  color: var(--ink);
+}
+
+/* ---------- 1. Innocent Decoy Gate ---------- */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f5f5f2;
+  transition: opacity 0.65s var(--ease-cinema), visibility 0.65s var(--ease-cinema);
+}
+
+body.state-cinema .gate {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gate-card {
+  width: min(460px, 100%);
+  padding: 44px 40px 40px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 20, 19, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.gate-kicker {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #777770;
+}
+
+.gate-text {
+  margin: 0 0 30px;
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: #141413;
+}
+
+.gate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 34px;
+  border: 1px solid #141413;
+  border-radius: 999px;
+  background: #141413;
+  color: #f5f5f2;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-cinema), background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gate-btn:hover {
+  background: #272724;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+.gate-btn:active {
+  transform: translateY(0);
+}
+
+.gate-btn:focus-visible {
+  outline: 2px solid #141413;
+  outline-offset: 4px;
+}
+
+/* ---------- 2. Cinematic Scene ---------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-black);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.85s var(--ease-cinema), visibility 0.85s var(--ease-cinema);
+}
+
+body.state-cinema .scene {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mouse-tracking crimson & amber spotlights */
+.spotlight {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  will-change: left, top;
+  filter: blur(40px);
+}
+
+.spotlight-crimson {
+  left: 38%;
+  top: 46%;
+  width: 68vw;
+  height: 68vw;
+  max-width: 980px;
+  max-height: 980px;
+  background: radial-gradient(
+    circle,
+    rgba(225, 29, 56, 0.24) 0%,
+    rgba(139, 12, 34, 0.11) 38%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+.spotlight-amber {
+  left: 64%;
+  top: 40%;
+  width: 56vw;
+  height: 56vw;
+  max-width: 820px;
+  max-height: 820px;
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.18) 0%,
+    rgba(180, 83, 9, 0.08) 40%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+.vignette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 72% 74% at 50% 46%,
+    rgba(0, 0, 0, 0) 42%,
+    rgba(0, 0, 0, 0.72) 82%,
+    #000000 100%
+  );
+}
+
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.confetti-canvas {
+  z-index: 50;
+}
+
+/* Widescreen letterbox bars */
+.letterbox {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: var(--letterbox-h);
+  background: #000000;
+  z-index: 40;
+  transition: transform 1.15s var(--ease-cinema);
+}
+
+.letterbox-top {
+  top: 0;
+  transform: translateY(-100%);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 28px;
+}
+
+.letterbox-bottom {
+  bottom: 0;
+  transform: translateY(100%);
+  border-top: 1px solid rgba(225, 29, 56, 0.16);
+}
+
+body.state-cinema .letterbox-top,
+body.state-cinema .letterbox-bottom {
+  transform: translateY(0);
+}
+
+.mute-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-dim);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.mute-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: var(--ink);
+}
+
+/* ---------- 3. Avatar Stage & Seamless Vignette Mask ---------- */
+.avatar-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: var(--letterbox-h);
+  pointer-events: none;
+  transform: translateY(42%) scale(0.96);
+  opacity: 0;
+  transition: transform 1.25s var(--ease-cinema), opacity 0.9s var(--ease-cinema);
+}
+
+body.phase-handrub .avatar-stage,
+body.phase-lookup .avatar-stage,
+body.phase-prompt .avatar-stage,
+body.phase-celebrate .avatar-stage {
+  opacity: 1;
+}
+
+body.phase-handrub .avatar-stage {
+  transform: translateY(4%) scale(1);
+}
+
+body.phase-lookup .avatar-stage {
+  transform: translateY(2%) scale(1.06);
+}
+
+body.phase-prompt .avatar-stage {
+  transform: translateY(-10%) scale(0.9);
+}
+
+body.phase-celebrate .avatar-stage {
+  transform: translateY(-13%) scale(0.86);
+}
+
+.avatar-parallax {
+  will-change: transform;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.avatar-frame {
+  position: relative;
+  width: min(62vh, 520px);
+  aspect-ratio: 3 / 4;
+  max-height: calc(100vh - var(--letterbox-h) * 2 - 20px);
+  transform-origin: 50% 42%;
+  /* Seamless radial mask blending pure #000000 edges into the canvas */
+  -webkit-mask-image: radial-gradient(
+    ellipse 64% 68% at 50% 48%,
+    #000 50%,
+    rgba(0, 0, 0, 0.85) 66%,
+    rgba(0, 0, 0, 0.25) 84%,
+    transparent 99%
+  );
+  mask-image: radial-gradient(
+    ellipse 64% 68% at 50% 48%,
+    #000 50%,
+    rgba(0, 0, 0, 0.85) 66%,
+    rgba(0, 0, 0, 0.25) 84%,
+    transparent 99%
+  );
+}
+
+.avatar-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  opacity: 0;
+  user-select: none;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  filter: contrast(1.04) saturate(1.04);
+}
+
+/* Hand-rub subtle breathing & vertical palm crossfade */
+@keyframes handrub-bob {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.008);
+  }
+}
+
+body.phase-handrub .avatar-frame {
+  animation: handrub-bob 0.54s ease-in-out infinite;
+}
+
+body.phase-handrub #avatar-hr1 {
+  opacity: 1;
+  transition: none;
+}
+
+body.phase-handrub #avatar-hr2 {
+  z-index: 2;
+  transition: opacity 0.12s ease-in-out;
+}
+
+body.phase-handrub #avatar-hr2.active {
+  opacity: 1;
+}
+
+/* Lookup dramatic zoom-in */
+@keyframes lookup-zoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+body.phase-lookup #avatar-lookup,
+body.phase-prompt #avatar-lookup {
+  opacity: 1;
+  transition: opacity 0.22s ease;
+}
+
+body.phase-lookup .avatar-frame {
+  animation: lookup-zoom 4.2s var(--ease-cinema) forwards;
+}
+
+body.phase-celebrate #avatar-celebrate {
+  opacity: 1;
+  transition: opacity 0.45s var(--ease-cinema);
+}
+
+/* Subtle feather overlay to guarantee zero edge seams */
+.avatar-feather {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, #000000 0%, rgba(0, 0, 0, 0) 22%),
+    linear-gradient(to bottom, #000000 0%, rgba(0, 0, 0, 0) 14%),
+    linear-gradient(to right, #000000 0%, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 86%, #000000 100%);
+}
+
+/* Dramatic eye-glint flare on lookup reveal */
+.eye-glint {
+  position: absolute;
+  left: 50.5%;
+  top: 26.5%;
+  width: 150px;
+  height: 20px;
+  transform: translate(-50%, -50%) scaleX(0.15) rotate(-6deg);
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 48% at 50% 50%, #fff8e7 0%, rgba(252, 211, 77, 0.85) 30%, rgba(225, 29, 56, 0) 75%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 244, 214, 0.92) 50%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(0.6px);
+  mix-blend-mode: screen;
+}
+
+@keyframes glint-sweep {
+  0% {
+    opacity: 0;
+    transform: translate(-64%, -50%) scaleX(0.15) rotate(-6deg);
+  }
+  30% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scaleX(1.15) rotate(-6deg);
+  }
+  65% {
+    opacity: 0.5;
+    transform: translate(-38%, -50%) scaleX(0.7) rotate(-6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-30%, -50%) scaleX(0.1) rotate(-6deg);
+  }
+}
+
+.eye-glint.play {
+  animation: glint-sweep 1.25s var(--ease-cinema) forwards;
+}
+
+/* ---------- 4. Staggered Movie-Trailer Subtitles ---------- */
+.subtitles {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 58%;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 36px;
+  text-align: center;
+  pointer-events: none;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    ellipse 58% 68% at 50% 50%,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.28) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  transition: opacity 0.85s ease, transform 0.85s var(--ease-cinema);
+}
+
+body.phase-prompt .subtitles,
+body.phase-celebrate .subtitles {
+  opacity: 0;
+  transform: translateY(-42%);
+}
+
+.subtitle-line {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.35s var(--ease-cinema), transform 1.35s var(--ease-cinema);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.98), 0 0 22px rgba(0, 0, 0, 0.95);
+}
+
+.subtitle-line.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.subtitle-whisper {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: rgba(247, 244, 240, 0.92);
+}
+
+.subtitle-punch {
+  margin-top: 8px;
+  font-family: "Syne", "Inter", sans-serif;
+  font-size: clamp(32px, 4.4vw, 60px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  transition-duration: 0.95s;
+  background: linear-gradient(100deg, #ffffff 0%, #fde68a 42%, #ff5c72 86%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.92)) drop-shadow(0 6px 24px rgba(225, 29, 56, 0.52));
+}
+
+/* ---------- 5. Glassmorphism Prompt & Celebration Modals ---------- */
+.modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 24px calc(var(--letterbox-h) + 38px);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(28px) scale(0.96);
+  transition:
+    opacity 0.65s var(--ease-cinema),
+    transform 0.65s var(--ease-cinema),
+    visibility 0.65s var(--ease-cinema);
+}
+
+body.phase-prompt #prompt-modal,
+body.phase-celebrate #celebrate-modal {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+body.phase-celebrate #prompt-modal {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(20px) scale(0.95);
+}
+
+.glass-card {
+  width: min(560px, 100%);
+  padding: 30px 34px 32px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(18, 12, 14, 0.72) 0%, rgba(8, 7, 9, 0.8) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(225, 29, 56, 0.16) inset,
+    0 0 48px rgba(225, 29, 56, 0.16);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  text-align: center;
+}
+
+.prompt-heading {
+  margin: 0 0 26px;
+  font-family: "Syne", "Inter", sans-serif;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fffaf5;
+  text-shadow: 0 4px 24px rgba(225, 29, 56, 0.35);
+}
+
+.btn-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 60px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 34px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  text-decoration: none;
+}
+
+.btn-yes {
+  --yes-scale: 1;
+  --yes-glow: 0.38;
+  border: 1px solid rgba(252, 211, 77, 0.55);
+  background: linear-gradient(135deg, #e11d38 0%, #be123c 48%, #d97706 100%);
+  color: #fffaf5;
+  transform: scale(var(--yes-scale));
+  box-shadow:
+    0 10px 30px rgba(225, 29, 56, var(--yes-glow)),
+    0 0 24px rgba(245, 158, 11, calc(var(--yes-glow) * 0.7));
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, filter 0.2s ease;
+}
+
+.btn-yes:hover {
+  filter: brightness(1.08);
+}
+
+.btn-yes:focus-visible {
+  outline: 2px solid var(--amber-soft);
+  outline-offset: 4px;
+}
+
+.btn-no {
+  --no-scale: 1;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(247, 244, 240, 0.88);
+  transform: scale(var(--no-scale));
+  transition:
+    left 0.16s cubic-bezier(0.22, 1.15, 0.36, 1),
+    top 0.16s cubic-bezier(0.22, 1.15, 0.36, 1),
+    transform 0.2s var(--ease-cinema),
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-no.runaway {
+  position: fixed;
+  z-index: 45;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(20, 14, 16, 0.84);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.btn-no:hover {
+  border-color: rgba(225, 29, 56, 0.55);
+}
+
+/* ---------- 6. Celebration / Saturday Card ---------- */
+.celebrate-card {
+  width: min(600px, 100%);
+  padding: 28px 34px 30px;
+}
+
+.celebrate-heading {
+  margin: 0 0 22px;
+  font-family: "Syne", "Inter", sans-serif;
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  background: linear-gradient(95deg, #ffffff 0%, #fde68a 55%, #fb7185 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.payoff-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.btn-wa {
+  padding: 14px 44px;
+  font-size: 17px;
+}
+
+/* ---------- 7. Cheeky Toast ---------- */
+.toast {
+  position: fixed;
+  top: calc(var(--letterbox-h) + 22px);
+  left: 50%;
+  z-index: 55;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: rgba(20, 10, 14, 0.92);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #fde68a;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translate(-50%, -14px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.32s var(--ease-cinema);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 720px) {
+  .avatar-frame {
+    width: min(84vw, 380px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-frame,
+  .eye-glint.play {
+    animation: none !important;
+  }
+}

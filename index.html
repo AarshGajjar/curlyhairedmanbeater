@@ -1,19 +1,178 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f4f1eb" />
-    <meta name="description" content="curlyhairedmanbeater — a simple workout plan." />
-    <title>curlyhairedmanbeater · workout plan</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∿</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Question</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+  <body class="state-gate">
+    <!-- Innocent decoy gate to unlock audio autoplay -->
+    <main id="gate" class="gate" role="dialog" aria-labelledby="gate-heading">
+      <div class="gate-card">
+        <p class="gate-kicker">Before you open this</p>
+        <h1 id="gate-heading" class="gate-text">
+          Quick question for you &mdash; turn your laptop volume up first
+          <span aria-hidden="true">🔊</span>
+        </h1>
+        <button id="continue-btn" class="gate-btn" type="button">Continue</button>
+      </div>
+    </main>
+
+    <!-- Hidden audio element; exact relative path preserved for GitHub Pages subpath hosting -->
+    <audio
+      id="bg-music"
+      src="./Chrishan%20-%20Sin%20City.mp3"
+      preload="auto"
+      loop
+    ></audio>
+
+    <!-- Main cinematic scene -->
+    <section id="scene" class="scene" aria-hidden="true">
+      <!-- Mouse-tracking crimson / amber spotlight parallax -->
+      <div id="spot-crimson" class="spotlight spotlight-crimson"></div>
+      <div id="spot-amber" class="spotlight spotlight-amber"></div>
+      <div class="vignette-backdrop"></div>
+
+      <!-- Subtle drifting embers canvas -->
+      <canvas id="embers-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+      <!-- Widescreen letterbox bars -->
+      <div class="letterbox letterbox-top" aria-hidden="true">
+        <button
+          id="mute-btn"
+          class="mute-btn"
+          type="button"
+          aria-label="Mute music"
+          title="Mute music"
+        >
+          <span class="mute-icon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+      <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
+
+      <!-- Stylized avatar stage -->
+      <div id="avatar-stage" class="avatar-stage">
+        <div id="avatar-parallax" class="avatar-parallax">
+          <div id="avatar-frame" class="avatar-frame">
+            <img
+              id="avatar-hr1"
+              class="avatar-img"
+              src="./assets/avatar_handrub_1.png"
+              alt="Stylized portrait rubbing hands together"
+              draggable="false"
+            />
+            <img
+              id="avatar-hr2"
+              class="avatar-img"
+              src="./assets/avatar_handrub_2.png"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+            />
+            <img
+              id="avatar-lookup"
+              class="avatar-img"
+              src="./assets/avatar_lookup.png"
+              alt="Stylized portrait looking up with a smirk"
+              draggable="false"
+            />
+            <img
+              id="avatar-celebrate"
+              class="avatar-img"
+              src="./assets/avatar_celebrate.png"
+              alt="Stylized portrait celebrating with a smug grin"
+              draggable="false"
+            />
+            <!-- Dramatic eye-glint flare calibrated to avatar_lookup.png -->
+            <div id="eye-glint" class="eye-glint" aria-hidden="true"></div>
+            <!-- Soft radial edge feather to guarantee zero rectangular borders -->
+            <div class="avatar-feather" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Staggered movie-trailer subtitles -->
+      <div id="subtitles" class="subtitles" aria-live="polite">
+        <p id="beat-1" class="subtitle-line subtitle-whisper">
+          Been thinking about something...
+        </p>
+        <p id="beat-2" class="subtitle-line subtitle-whisper">
+          We left some unfinished business.
+        </p>
+        <h2 id="beat-3" class="subtitle-line subtitle-punch">
+          It&rsquo;s time to bump uglies again.
+        </h2>
+      </div>
+
+      <!-- Dark glassmorphism prompt modal -->
+      <div
+        id="prompt-modal"
+        class="modal-layer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="prompt-heading"
+        aria-hidden="true"
+      >
+        <div class="glass-card prompt-card">
+          <h2 id="prompt-heading" class="prompt-heading">
+            let me hit <span aria-hidden="true">🥺👉🏻👈🏻</span>
+          </h2>
+          <div id="btn-row" class="btn-row">
+            <button id="yes-btn" class="btn btn-yes" type="button">Yes</button>
+            <button
+              id="no-btn"
+              class="btn btn-no"
+              type="button"
+              tabindex="-1"
+              aria-describedby="toast"
+            >
+              No
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Victory / "this Saturday??" payoff card -->
+      <div
+        id="celebrate-modal"
+        class="modal-layer celebrate-layer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="celebrate-heading"
+        aria-hidden="true"
+      >
+        <div class="glass-card celebrate-card">
+          <h2 id="celebrate-heading" class="celebrate-heading">this Saturday??</h2>
+
+          <div class="payoff-actions visible">
+            <a
+              id="wa-btn"
+              class="btn btn-yes btn-wa"
+              href="https://wa.me/919998990677?text=yes%20aarsh!!%20i%20want%20you%20to%20have%20your%20way%20with%20me"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Yes daddy
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-burst confetti + floating emoji canvas -->
+      <canvas id="confetti-canvas" class="fx-canvas confetti-canvas" aria-hidden="true"></canvas>
+
+      <!-- Cheeky anti-cheat floating toast -->
+      <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+    </section>
+
+    <script src="./app.js"></script>
   </body>
 </html>
